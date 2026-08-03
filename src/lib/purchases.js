@@ -41,12 +41,23 @@ export const COSMETICS = {
   },
 }
 
-// Assinatura opcional Founder
+// Assinatura padrão (por conta/perfil de filho) — decidido pelo dono em 03/ago/2026: R$39/mês.
+// SKU canônico alinhado com store-metadata.json (zapfy_premium_monthly).
+// "Founder" é o nome de marca deste produto pro público geral — o PaywallScreen fica
+// como está (decisão do dono em 03/ago/2026), todo assinante vira "Founder".
+//
+// Separado disso, sem relação com este objeto: existe um CÓDIGO de resgate (ainda não
+// implementado) que vai ser enviado exclusivamente aos early adopters da Link School —
+// quem resgata ganha 12 meses grátis. Caminho recomendado: Offer Code do App Store
+// Connect ligado a este mesmo SKU (zapfy_premium_monthly) — resgata, usa grátis 12
+// meses, e ao fim converte pro plano pago automaticamente. Pendência de build: tela/
+// fluxo de resgate. Meta: pronto antes da Fase D (abertura do canal alumni) — ver
+// product-roadmap.md > Pendências críticas.
 export const PRODUCTS = {
   founder: {
-    id:         'zapfy_founder_monthly',
-    price:      'R$19,90/mês',
-    priceValue: 19.9,
+    id:         'zapfy_premium_monthly',
+    price:      'R$39,00/mês',
+    priceValue: 39.0,
   },
 }
 

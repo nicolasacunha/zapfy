@@ -1,12 +1,12 @@
 {
   "appName": "Zapfy",
   "subtitle": "Empreendedorismo para Crianças",
-  "bundleId": "com.zapfy.app",
+  "bundleId": "app.naclabs.zapfy",
   "version": "1.0.0",
   "ageRating": "4+",
   "category": "Education",
   "subcategory": "Kids",
-  "privacyPolicyUrl": "https://zapfy.app/privacidade",
+  "privacyPolicyUrl": "https://zapfy-privacidade.vercel.app",
   "supportUrl": "https://zapfy.app/suporte",
   "marketingUrl": "https://zapfy.app",
   "description": {
@@ -31,9 +31,9 @@
     {
       "id": "zapfy_premium_monthly",
       "type": "Auto-Renewable Subscription",
-      "price": "BRL 14.90",
+      "price": "BRL 39.00",
       "duration": "1 month",
-      "_repricing_note": "Pesquisa Link School (maio/2026): benchmark espontâneo de inglês particular = R$160-220/mês. Testar R$29,90-39,90/mês antes de fixar. Teto percebido pelo público premium é 4-6x maior que o range atual."
+      "_repricing_note": "Decidido pelo dono em 03/ago/2026: R$39,00/mês por conta (perfil de filho). Conta-mãe (pai) pode administrar até 3 contas de jovem, uma assinatura por conta. Multi-perfil ainda não implementado no app (hoje só carrega children[0]) — dono confirmou que pode ficar pronto na Fase C (~out/2026), não bloqueia lançamento v1 de conta única."
     },
     {
       "id": "zapfy_premium_annual",

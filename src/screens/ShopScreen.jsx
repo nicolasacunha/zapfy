@@ -90,7 +90,7 @@ export default function ShopScreen({ onNav }) {
               Streak ilimitado · missões bônus · relatório do pai
             </p>
             <p style={{ fontSize: 13, fontWeight: 800, color: '#F97316', margin: '4px 0 0' }}>
-              R$19,90/mês
+              R$39,00/mês
             </p>
           </div>
           <ChevronRight size={20} color="rgba(255,255,255,0.6)" />

@@ -100,7 +100,7 @@ export default function PaywallScreen({ onNav }) {
 
         {/* Price */}
         <div className="rounded-2xl border-2 p-4 text-center" style={{ borderColor: C.primary, background: `${C.primary}08` }}>
-          <p className="text-3xl font-black" style={{ color: C.ink }}>R$19,90<span className="text-base font-bold text-gray-400">/mês</span></p>
+          <p className="text-3xl font-black" style={{ color: C.ink }}>R$39,00<span className="text-base font-bold text-gray-400">/mês</span></p>
           <p className="text-sm font-semibold mt-1" style={{ color: C.inkSoft }}>Cancele quando quiser</p>
         </div>
 
@@ -115,7 +115,7 @@ export default function PaywallScreen({ onNav }) {
         <button onClick={handleSubscribe} disabled={loading}
           className="w-full py-4 rounded-2xl font-extrabold text-base text-white uppercase tracking-wide transition-all active:scale-95"
           style={{ background: loading ? C.border : 'linear-gradient(135deg, #1E40AF, #7C3AED)', boxShadow: loading ? 'none' : '0 4px 0 #1E3A8A' }}>
-          {loading ? 'Processando…' : 'Virar Founder — R$19,90/mês'}
+          {loading ? 'Processando…' : 'Virar Founder — R$39,00/mês'}
         </button>
 
         {/* No thanks */}
