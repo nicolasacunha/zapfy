@@ -6,7 +6,7 @@ Você está assumindo a continuação do trabalho do **Zappy v2**, o sistema de 
 
 ## 1. Projeto e como rodar
 
-- **Pasta:** `/Users/nicolascunha/Projects/Business/apps/zapfy/02 - Produto/zapfy-mvp`
+- **Pasta:** `/Users/nicolascunha/Projects/Business/zapfy/02 - Produto/zapfy-mvp`
 - **Stack:** React + Vite (rolldown-vite) + Capacitor (iOS). UI mobile-first, sem TypeScript (arquivos `.jsx`).
 - **Estado:** context via reducer em `src/context/ZapfyContext.jsx`, persistido em `localStorage` (offline-first). Não é Zustand.
 - **Rodar local:** `npm run dev` → abre em `http://localhost:5173`.
