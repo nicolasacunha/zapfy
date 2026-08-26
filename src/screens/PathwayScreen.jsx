@@ -10,6 +10,7 @@ import ZappyWelcomeBack from '../components/ZappyWelcomeBack'
 import { useHeartTimer } from '../hooks/useHeartTimer'
 import { getCopy } from '../lib/copy'
 import { getMissions } from '../lib/missions'
+import { pendingModuleMissions } from '../lib/domain'
 import { levelFromXp, xpPct, titleForLevel } from '../lib/economy'
 
 const MOD_EMOJI = { 1: '💡', 2: '🏢', 3: '👥', 4: '💎', 5: '🚀' }
@@ -92,6 +93,13 @@ export default function PathwayScreen({ onNav }) {
   const doneMissions = missions.filter(m => m.done).length
   const allDone    = doneMissions === missions.length
   const pendingXP  = missions.filter(m => !m.done).reduce((s, m) => s + m.reward.xp, 0)
+
+  // Missões de campo que ficaram para trás. A tela de missão só aparece uma vez, ao
+  // sair da última lição do módulo — quem toca em "Fazer depois" precisa destes CTAs
+  // para voltar. Ordem do currículo: a mais antiga primeiro.
+  const missoesPendentes  = pendingModuleMissions(MODULES, state)
+  const missaoPendente    = missoesPendentes[0]
+  const idsComMissaoAberta = new Set(missoesPendentes.map(m => m.id))
 
   return (
     <div style={{
