@@ -29,3 +29,24 @@ export function skillsFromProgress(doneUnits = 0) {
     pct:  Math.min(100, s.base + doneUnits * s.perUnit),
   }))
 }
+
+// Módulos cuja missão do mundo real ficou para trás: a criança terminou todas as
+// unidades (é quando a missão aparece, vindo do resultado da última lição) mas nunca
+// entregou o relatório. Sem isto, quem toca em "Fazer depois" não tem como voltar —
+// a tela de missão só é alcançável naquela passagem única.
+//
+// Fora daqui de propósito: a missão do tipo 'canvas' (criação da empresa), que já tem
+// CTA próprio e permanente no Pathway, ancorado em state.company.
+//
+// missionReports é o dono da verdade sobre missão entregue (ver COMPLETE_MODULE_MISSION
+// no reducer) — moduleMissionsDone é só contador e não diz QUAL módulo foi concluído.
+export function pendingModuleMissions(modules = [], state = {}) {
+  const done = state.completedUnits || []
+  const reports = state.missionReports || {}
+  return modules.filter(mod =>
+    mod.mission?.type === 'real-world' &&
+    mod.units?.length > 0 &&
+    mod.units.every(u => done.includes(u.id)) &&
+    !reports[mod.id]
+  )
+}
