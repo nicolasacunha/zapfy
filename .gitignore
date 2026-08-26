@@ -37,3 +37,9 @@ dist-ssr
 
 # Bundle web gerado pelo Capacitor (regenerável via npm run build + npx cap copy)
 ios/App/App/public/
+
+# Estado local do Supabase CLI (recriado por supabase link)
+supabase/.temp/
+
+# Saída gerada pelo graphify (regenerável)
+graphify-out/
