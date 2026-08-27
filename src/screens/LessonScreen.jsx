@@ -202,7 +202,7 @@ export default function LessonScreen({ onNav, lessonId }) {
         <Hearts count={heartsLeft} />
       </div>
       <div className="px-4 pt-1">
-        <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color: C.inkSoft }}>
+        <span className="text-[13px] font-extrabold uppercase tracking-wider" style={{ color: C.inkSoft }}>
           Exercício {exIdx + 1} de {exercises.length}
         </span>
       </div>
@@ -216,7 +216,7 @@ export default function LessonScreen({ onNav, lessonId }) {
               style={{ filter: 'drop-shadow(0 0 6px rgba(77,127,255,.35))' }} />
             <div className="flex-1 rounded-2xl rounded-tl-sm px-3 py-2.5"
               style={{ background: `${C.primary}10`, border: `1.5px solid ${C.primary}25` }}>
-              <p className="text-[10px] font-extrabold uppercase tracking-wider mb-1" style={{ color: C.primary }}>Zappy</p>
+              <p className="text-[13px] font-extrabold uppercase tracking-wider mb-1" style={{ color: C.primary }}>Zappy</p>
               <p className="text-sm font-semibold leading-snug" style={{ color: C.ink }}>{cur.hint}</p>
             </div>
           </div>
@@ -272,14 +272,14 @@ export default function LessonScreen({ onNav, lessonId }) {
           <>
             <div className="flex gap-2">
               <div className="flex-1 flex flex-col gap-2">
-                <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: C.inkSoft }}>Problema</p>
+                <p className="text-[13px] font-extrabold uppercase tracking-wide" style={{ color: C.inkSoft }}>Problema</p>
                 {cur.pairs.map((p, i) => {
                   const matched = ex2Matched.find(m => m.l === i)
                   const selLeft = ex2Left === i
                   const isWrng  = ex2Wrong?.l === i
                   return (
                     <button key={i} onClick={() => !matched && handleEx2Left(i)}
-                      className="p-3 rounded-2xl border-2 text-left text-xs font-bold leading-tight transition-all"
+                      className="p-3 rounded-2xl border-2 text-left text-[13px] font-bold leading-tight transition-all"
                       style={{ color: C.ink, borderColor: matched ? C.success : selLeft ? C.primary : isWrng ? C.danger : C.border, background: matched ? `${C.success}24` : selLeft ? `${C.primary}1F` : isWrng ? `${C.danger}24` : C.card }}>
                       {p.left}
                     </button>
@@ -287,13 +287,13 @@ export default function LessonScreen({ onNav, lessonId }) {
                 })}
               </div>
               <div className="flex-1 flex flex-col gap-2">
-                <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: C.inkSoft }}>Oportunidade</p>
+                <p className="text-[13px] font-extrabold uppercase tracking-wide" style={{ color: C.inkSoft }}>Oportunidade</p>
                 {cur.pairs.map((p, i) => {
                   const matched = ex2Matched.find(m => m.r === i)
                   const isWrng  = ex2Wrong?.r === i
                   return (
                     <button key={i} onClick={() => !matched && handleEx2Right(i)}
-                      className="p-3 rounded-2xl border-2 text-left text-xs font-bold leading-tight transition-all"
+                      className="p-3 rounded-2xl border-2 text-left text-[13px] font-bold leading-tight transition-all"
                       style={{ color: C.ink, borderColor: matched ? C.success : isWrng ? C.danger : ex2Left !== null ? C.primary : C.border, background: matched ? `${C.success}24` : isWrng ? `${C.danger}24` : ex2Left !== null ? `${C.primary}14` : C.card }}>
                       {p.right}
                     </button>
@@ -312,7 +312,7 @@ export default function LessonScreen({ onNav, lessonId }) {
         {/* Reorder — arrastar e soltar */}
         {cur.type === 'order' && ex3Items && (
           <>
-            <p className="text-xs font-semibold mb-3" style={{ color: C.inkSoft }}>
+            <p className="text-[13px] font-semibold mb-3" style={{ color: C.inkSoft }}>
               ✋ Arraste os itens para a ordem certa
             </p>
             <div ref={ex3ListRef} className="flex flex-col gap-2">
@@ -365,7 +365,7 @@ export default function LessonScreen({ onNav, lessonId }) {
               {cur.steps.map((_, i) => (
                 <div key={i} className="flex-1">
                   <div className="h-1.5 rounded-full" style={{ background: i <= ex6Step ? C.primary : C.border }} />
-                  <p className="text-[10px] font-bold mt-0.5 text-center" style={{ color: i === ex6Step ? C.primary : C.inkSoft }}>{i + 1}</p>
+                  <p className="text-[13px] font-bold mt-0.5 text-center" style={{ color: i === ex6Step ? C.primary : C.inkSoft }}>{i + 1}</p>
                 </div>
               ))}
             </div>
@@ -388,8 +388,8 @@ export default function LessonScreen({ onNav, lessonId }) {
               <p className="font-extrabold text-sm mb-3" style={{ color: C.primary }}>🗺️ Suas escolhas</p>
               {cur.steps.map((s, i) => (
                 <div key={i} className="flex items-start gap-2 mb-1.5">
-                  <span className="text-xs font-extrabold" style={{ color: C.inkSoft }}>{s.q.replace('?', ':')} </span>
-                  <span className="text-xs font-bold" style={{ color: C.ink }}>{ex6Choices[i]}</span>
+                  <span className="text-[13px] font-extrabold" style={{ color: C.inkSoft }}>{s.q.replace('?', ':')} </span>
+                  <span className="text-[13px] font-bold" style={{ color: C.ink }}>{ex6Choices[i]}</span>
                 </div>
               ))}
             </div>
@@ -405,7 +405,7 @@ export default function LessonScreen({ onNav, lessonId }) {
             <div className="flex-shrink-0"><Zappy mood="ops" size={40} /></div>
             <div>
               <p className="text-sm font-extrabold" style={{ color: C.danger }}>Acabaram as vidas — sem stress.</p>
-              <p className="text-xs" style={{ color: C.inkSoft }}>Modo prática: segue sem XP.</p>
+              <p className="text-[13px]" style={{ color: C.inkSoft }}>Modo prática: segue sem XP.</p>
             </div>
           </div>
           <button onClick={() => { if (state.zapcoins >= 50) dispatch({ type: 'RESTORE_HEARTS' }) }}
@@ -419,7 +419,7 @@ export default function LessonScreen({ onNav, lessonId }) {
       {feedback && (
         <div className="flex flex-col items-center -mb-1 pop-in" key={`react-${feedback}-${exIdx}-${combo}`}>
           {feedback === 'correct' && combo >= 3 && (
-            <span className="text-xs font-extrabold mb-0.5" style={{ color: C.accent }}>
+            <span className="text-[13px] font-extrabold mb-0.5" style={{ color: C.accent }}>
               Combo x{combo}! 🔥
             </span>
           )}
