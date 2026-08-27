@@ -18,6 +18,7 @@
     "@capacitor/cli": "^8.3.4",
     "@capacitor/core": "^8.3.4",
     "@capacitor/ios": "^8.3.4",
+    "@capacitor/local-notifications": "^8.3.1",
     "@supabase/supabase-js": "^2.106.2",
     "html2canvas": "^1.4.1",
     "lucide-react": "^1.16.0",

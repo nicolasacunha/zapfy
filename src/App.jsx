@@ -11,6 +11,8 @@ import { recordSession } from './lib/screenTime'
 import { shouldShowBonus, claimBonus } from './lib/dailyBonus'
 import { trackScreen } from './lib/analytics'
 import { logSessionOpen } from './lib/pilotMetrics'
+import { refreshReminders } from './lib/notifications'
+import { dayKey } from './lib/calendar'
 
 // Auth screens
 import RoleSelectScreen    from './screens/auth/RoleSelectScreen'
@@ -210,49 +212,21 @@ function ZapfyApp() {
     return () => clearTimeout(t)
   }, [state.streakFreezeActive, state.streakFreezeExpiry, dispatch])
 
-  // Agenda notificação push às 19h se streak > 0
+  // Reagenda a escada de lembretes locais a cada abertura do app.
+  //
+  // O gatilho aqui é a ABERTURA, mas o efeito é sempre no futuro: cancela o que
+  // estava pendente e agenda de novo a partir de agora. Quem volta zera o
+  // relógio da ausência; quem some recebe os lembretes já agendados no iOS, com
+  // o app fechado. A versão anterior fazia o oposto — notificava, na hora, quem
+  // acabara de voltar (e nem isso, porque rodava numa API que o WKWebView não tem).
   useEffect(() => {
-    if (state.isLoading || !state.authUser || typeof Notification === 'undefined') return
-    if (Notification.permission !== 'granted') return
-    const now = new Date()
-    const next19 = new Date(now)
-    next19.setHours(19, 0, 0, 0)
-    if (now >= next19) next19.setDate(next19.getDate() + 1)
-    const ms = next19.getTime() - now.getTime()
-    const t = setTimeout(() => {
-      const companyName = state.company?.name
-      const notifTitle = companyName ? companyName : 'Zapfy 🔥'
-      const notifBody = companyName
-        ? `A ${companyName} vai fechar se você não entrar hoje. ${state.streak} dias em risco.`
-        : `Sua sequência de ${state.streak} dias tá em risco! Entre agora pra não perder.`
-      new Notification(notifTitle, {
-        body: notifBody,
-        icon: '/pwa-192x192.png',
-      })
-    }, ms)
-    return () => clearTimeout(t)
-  }, [state.isLoading, state.authUser])
-
-  // Alerta de churn: filho inativo por 3 dias recebe notificação personalizada
-  useEffect(() => {
-    if (state.isLoading || !state.authUser || !state.company) return
-    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return
-    const LAST_SEEN_KEY = `zapfy_last_seen_${state.childProfileId}`
-    const lastSeen = parseInt(localStorage.getItem(LAST_SEEN_KEY) || '0', 10)
-    const now = Date.now()
-    localStorage.setItem(LAST_SEEN_KEY, String(now))
-    if (!lastSeen) return
-    const daysSince = (now - lastSeen) / 86_400_000
-    if (daysSince >= 3) {
-      const companyName = state.company.name
-      setTimeout(() => {
-        new Notification(`A ${companyName} está esperando você`, {
-          body: `Zappy tem uma missão nova. Não deixe sua empresa parada!`,
-          icon: '/pwa-192x192.png',
-        })
-      }, 3000)
-    }
-  }, [state.isLoading, state.authUser, state.company])
+    if (state.isLoading || !state.authUser) return
+    refreshReminders({
+      companyName: state.company?.name,
+      streak: state.streak,
+      practicedToday: state.streakLastDate === dayKey(),
+    })
+  }, [state.isLoading, state.authUser, state.company?.name, state.streak, state.streakLastDate])
 
   // Piloto: marca sessão diária (base da retenção D1–D7), 1x por dia-calendário
   useEffect(() => {

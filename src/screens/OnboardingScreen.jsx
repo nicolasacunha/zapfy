@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useZapfy } from '../context/ZapfyContext'
+import { requestNotificationPermission, refreshReminders } from '../lib/notifications'
 import IntroSequence from './IntroSequence'
 import zappyHero    from '../assets/zappy-hero.png'
 import zappyNeutral from '../assets/zappy-neutral.png'
@@ -99,9 +100,12 @@ export default function OnboardingScreen({ onNav, userName }) {
       dispatch({ type: 'SET_COMPANY_DRAFT', name: companyDraft.trim() })
     }
     localStorage.setItem('zapfy_onboarded', '1')
-    if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
-      Notification.requestPermission()
-    }
+    // Pedido nativo, disparado por um toque do usuário (o botão que chama finish).
+    // O diálogo do iOS só aparece uma vez na vida do app — a tela de priming na
+    // voz do Zappy, que protege esse tiro único, é o passo seguinte (P1).
+    requestNotificationPermission().then(granted => {
+      if (granted) refreshReminders({ companyName: companyDraft.trim() || undefined })
+    })
     onNav('pathway')
   }
 
