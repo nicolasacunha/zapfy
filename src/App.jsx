@@ -351,10 +351,16 @@ function ZapfyApp() {
 export default function App() {
   return (
     <div
-      className="relative w-full min-h-screen overflow-x-hidden overflow-y-auto"
+      className="relative w-full min-h-screen"
       style={{
         background: '#0C1222',
         overscrollBehavior: 'none',
+        // `overflow-x: clip` no lugar de `hidden`: com hidden o CSS promove o
+        // eixo Y de visible para auto, o que fazia deste div um scroll container
+        // que nunca rola — e todo position:sticky lá dentro se ancorava nele em
+        // vez de na janela, virando estático. `clip` corta o eixo X sem
+        // contaminar o Y. Continua contendo o overflow das animações de tela.
+        overflowX: 'clip',
       }}
     >
       <ErrorBoundary>

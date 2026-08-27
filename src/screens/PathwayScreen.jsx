@@ -174,9 +174,11 @@ export default function PathwayScreen({ onNav }) {
           const completedCount = mod.units.filter(u => state.completedUnits.includes(u.id)).length
           const headerBg = locked ? '#94A3B8' : done ? C.success : mod.color
 
+          // Sem animação de entrada neste wrapper de propósito: o transform de
+          // card-rise cria um containing block e faz o banner sticky abaixo se
+          // comportar como estático. A animação vive na lista de nós.
           return (
-            <div key={mod.id} className="card-rise stagger"
-              style={{ '--i': modIdx }}>
+            <div key={mod.id}>
 
               {/* Banner do módulo — padrão Duolingo: rótulo pequeno em caixa alta,
                   título grande, e o progresso separado por um divisor à direita.
