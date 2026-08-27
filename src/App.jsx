@@ -39,6 +39,8 @@ import LevelUpScreen           from './screens/LevelUpScreen'
 import DailyMissionsScreen     from './screens/DailyMissionsScreen'
 import AchievementsScreen      from './screens/AchievementsScreen'
 import StreakMilestoneScreen   from './screens/StreakMilestoneScreen'
+import StreakStartScreen       from './screens/StreakStartScreen'
+import ReminderPrimingScreen   from './screens/ReminderPrimingScreen'
 import PaywallScreen           from './screens/PaywallScreen'
 import ModuleVideoScreen      from './screens/ModuleVideoScreen'
 import RealWorldMissionScreen from './screens/RealWorldMissionScreen'
@@ -51,7 +53,11 @@ const NO_TAB = new Set([
   'parentsLock', 'parents', 'companyCreation', 'founderCelebration',
   'onboarding', 'levelUp', 'missions', 'achievements', 'companyRevenue',
   'streakMilestone', 'paywall', 'moduleVideo', 'mission', 'zappyLab', 'meuZappy',
+  'streakStart', 'reminderPriming',
 ])
+
+// Marca que o contrato de ofensiva já foi apresentado — ele acontece uma vez só.
+const STREAK_CONTRACT_KEY = 'zapfy_streak_contract'
 
 function LoadingScreen() {
   return (
@@ -181,6 +187,21 @@ function ZapfyApp() {
     }
   }, [state.pendingStreakMilestone])
 
+  // Contrato de ofensiva: uma vez na vida, quando a primeira sequência nasce.
+  //
+  // Espera a criança POUSAR na trilha em vez de interceptar o fim da lição —
+  // assim não atropela a missão real nem a criação da empresa, que já disputam
+  // esse mesmo momento. Só entra quando a tela está estável.
+  useEffect(() => {
+    if (state.isLoading || !state.authUser || screen !== 'pathway') return
+    if (state.streak < 1) return
+    try {
+      if (localStorage.getItem(STREAK_CONTRACT_KEY)) return
+      localStorage.setItem(STREAK_CONTRACT_KEY, '1')
+    } catch { return }
+    setScreen('streakStart')
+  }, [state.isLoading, state.authUser, state.streak, screen])
+
   // Daily login bonus — só depois do perfil do filho existir E o onboarding ter terminado
   useEffect(() => {
     if (state.isLoading || !state.authUser || !state.childProfileId) return
@@ -290,6 +311,8 @@ function ZapfyApp() {
         {screen === 'levelUp'            && <LevelUpScreen          onNav={onNav} level={levelUpValue || 2} />}
         {screen === 'missions'           && <DailyMissionsScreen    onNav={onNav} />}
         {screen === 'achievements'       && <AchievementsScreen     onNav={onNav} />}
+        {screen === 'streakStart'        && <StreakStartScreen      onNav={onNav} />}
+        {screen === 'reminderPriming'    && <ReminderPrimingScreen  onNav={onNav} />}
         {screen === 'streakMilestone'    && <StreakMilestoneScreen  onNav={onNav} streak={streakMilestone || 7} />}
         {screen === 'paywall'            && <PaywallScreen          onNav={onNav} />}
         {screen === 'moduleVideo' && (

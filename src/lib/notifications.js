@@ -14,7 +14,17 @@ import { LocalNotifications } from '@capacitor/local-notifications'
 // agendados disparam sozinhos — sem app aberto, sem servidor.
 
 const REMINDER_HOUR_KEY = 'zapfy_reminder_hour'
+const STREAK_GOAL_KEY = 'zapfy_streak_goal'
 const DEFAULT_HOUR = 19
+
+// Metas oferecidas no contrato de ofensiva. Os rótulos são fatos sobre a meta,
+// não elogio antecipado — o que dá peso à escolha é saber onde a maioria para.
+export const STREAK_GOALS = [
+  { days: 7,  label: 'onde o hábito começa' },
+  { days: 14, label: 'a maioria para antes' },
+  { days: 30, label: 'um mês inteiro' },
+  { days: 50, label: 'quase ninguém chega' },
+]
 
 // Dias (a partir de hoje) em que um lembrete é agendado. Diário na primeira
 // semana, onde o hábito se forma; espaçado depois, pra não virar barulho.
@@ -32,6 +42,16 @@ export function getReminderHour() {
 export function setReminderHour(hour) {
   if (!Number.isInteger(hour) || hour < 0 || hour > 23) return
   localStorage.setItem(REMINDER_HOUR_KEY, String(hour))
+}
+
+export function getStreakGoal() {
+  const raw = parseInt(localStorage.getItem(STREAK_GOAL_KEY) || '', 10)
+  return STREAK_GOALS.some(g => g.days === raw) ? raw : null
+}
+
+export function setStreakGoal(days) {
+  if (!STREAK_GOALS.some(g => g.days === days)) return
+  localStorage.setItem(STREAK_GOAL_KEY, String(days))
 }
 
 export async function hasNotificationPermission() {
@@ -67,10 +87,14 @@ function contentFor(offset, { companyName, streak }) {
   const title = companyName || 'Zapfy'
 
   if (offset <= 1 && streak > 0) {
-    return {
-      title,
-      body: `Sua sequência de ${streak} ${streak === 1 ? 'dia' : 'dias'} apaga hoje. Dois minutos seguram ela.`,
-    }
+    const dias = `${streak} ${streak === 1 ? 'dia' : 'dias'}`
+    // Se ela escolheu uma meta no contrato de ofensiva, o lembrete cobra a
+    // própria promessa dela — com o número que falta, não com adjetivo.
+    const goal = getStreakGoal()
+    const tail = goal && streak < goal
+      ? `Faltam ${goal - streak} pra sua meta de ${goal}.`
+      : 'Dois minutos seguram ela.'
+    return { title, body: `Sua sequência de ${dias} apaga hoje. ${tail}` }
   }
   if (offset <= 1) {
     return { title, body: `Zappy separou a missão de hoje da ${name}.` }
@@ -82,6 +106,13 @@ function contentFor(offset, { companyName, streak }) {
     return { title, body: `Zappy guardou a ${name} do jeitinho que você deixou. Abre lá.` }
   }
   return { title, body: `A ${name} continua sua. É só abrir que o Zappy mostra onde você parou.` }
+}
+
+// Texto exato do próximo lembrete, pra tela de priming mostrar o card real em
+// vez de um exemplo inventado. Se o preview mentir, a permissão foi pedida sob
+// falso pretexto.
+export function previewReminderBody({ companyName, streak = 0 } = {}) {
+  return contentFor(1, { companyName, streak }).body
 }
 
 /**
