@@ -71,10 +71,20 @@ export default function ReminderPrimingScreen({ onNav, after }) {
         Um toque por dia, às {hour}h. Nada além disso.
       </p>
 
-      {/* O card real que vai chegar — com o nome da empresa dela, não um exemplo. */}
+      {/* O card real que vai chegar — com o nome da empresa dela, não um exemplo.
+          Material claro e translúcido de propósito: notificação no iOS não usa
+          a superfície do app, e um card escuro aqui leria como mais um bloco da
+          tela em vez do aviso que vai chegar na tela bloqueada. */}
       <div
         className="mt-8 rounded-2xl px-4 py-3 flex gap-3 items-start card-rise stagger"
-        style={{ background: C.card, border: `1px solid ${C.border}`, '--i': 3 }}
+        style={{
+          background: 'rgba(255,255,255,0.16)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          border: '1px solid rgba(255,255,255,0.2)',
+          boxShadow: '0 10px 30px rgba(0,0,0,0.4)',
+          '--i': 3,
+        }}
       >
         <img
           src={zappyFace}
@@ -86,9 +96,9 @@ export default function ReminderPrimingScreen({ onNav, after }) {
             <span className="text-sm font-extrabold truncate" style={{ color: C.ink }}>
               {companyName || 'Zapfy'}
             </span>
-            <span className="flex-shrink-0" style={{ fontSize: 13, color: C.inkSoft }}>agora</span>
+            <span className="flex-shrink-0" style={{ fontSize: 13, color: 'rgba(230,237,255,0.6)' }}>agora</span>
           </div>
-          <p className="text-sm mt-0.5" style={{ color: C.inkSoft }}>
+          <p className="text-sm mt-0.5" style={{ color: 'rgba(230,237,255,0.78)' }}>
             {previewReminderBody({ companyName, streak: state.streak })}
           </p>
         </div>

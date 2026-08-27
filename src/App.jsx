@@ -266,9 +266,15 @@ function ZapfyApp() {
   }, [state.isLoading, state.authUser, state.childProfileId])
 
   // Atalho de demo: abrir localhost/#lab vai direto pro Zappy Lab (sem login)
-  if (typeof window !== 'undefined' && window.location.hash.slice(1) === 'lab') {
-    return <ZappyLabScreen onNav={() => { window.location.hash = ''; window.location.reload() }} />
+  const demoHash = typeof window !== 'undefined' ? window.location.hash.slice(1) : ''
+  const leaveDemo = () => { window.location.hash = ''; window.location.reload() }
+  if (demoHash === 'lab') {
+    return <ZappyLabScreen onNav={leaveDemo} />
   }
+  // #streak e #lembrete: revisar as telas do contrato de ofensiva sem precisar
+  // terminar uma lição inteira. Mesmo espírito do #lab.
+  if (demoHash === 'streak')   return <StreakStartScreen    onNav={leaveDemo} />
+  if (demoHash === 'lembrete') return <ReminderPrimingScreen onNav={leaveDemo} />
 
   if (state.isLoading || screen === null) return <LoadingScreen />
 
