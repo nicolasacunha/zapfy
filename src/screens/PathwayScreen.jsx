@@ -9,7 +9,6 @@ import ZappyWithSkin from '../components/ZappyWithSkin'
 import ZappyCompanion from '../components/ZappyCompanion'
 import ZappyWelcomeBack from '../components/ZappyWelcomeBack'
 import { useHeartTimer } from '../hooks/useHeartTimer'
-import { getCopy } from '../lib/copy'
 import { getMissions } from '../lib/missions'
 import { levelFromXp, xpPct, titleForLevel, rewardForLesson } from '../lib/economy'
 
@@ -44,61 +43,6 @@ function Chip({ icon, label, value, badge, badgeColor, onClick }) {
         <span style={{
           fontSize: 12, fontWeight: 800, color: badgeColor,
           whiteSpace: 'nowrap',
-        }}>
-          {badge}
-        </span>
-      )}
-    </button>
-  )
-}
-
-function InfoCard({ icon, title, sub, badge, badgeColor, badgeBg, onClick }) {
-  return (
-    <button onClick={onClick}
-      style={{
-        margin: '0 16px 12px',
-        width: 'calc(100% - 32px)',
-        background: '#131D33',
-        borderRadius: 18,
-        padding: '11px 14px',
-        display: 'flex', alignItems: 'center', gap: 12,
-        textAlign: 'left',
-        boxShadow: '0 0 0 1px rgba(255,255,255,0.06), 0 4px 24px rgba(0,0,0,0.35)',
-        border: '1.5px solid rgba(255,255,255,0.08)',
-        transition: 'transform .09s var(--ease-expo)',
-        cursor: onClick ? 'pointer' : 'default',
-      }}
-      onMouseDown={e => { if (onClick) e.currentTarget.style.transform = 'scale(0.97)' }}
-      onMouseUp={e => { e.currentTarget.style.transform = '' }}
-      onMouseLeave={e => { e.currentTarget.style.transform = '' }}
-      onTouchStart={e => { if (onClick) e.currentTarget.style.transform = 'scale(0.97)' }}
-      onTouchEnd={e => { e.currentTarget.style.transform = '' }}
-    >
-      <div style={{
-        fontSize: 22, lineHeight: 1, flexShrink: 0,
-        width: 44, height: 44, borderRadius: 13,
-        background: 'rgba(255,255,255,0.05)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-      }}>
-        {icon}
-      </div>
-      <div style={{ flex: 1 }}>
-        <p style={{
-          fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 13.5,
-          color: C.ink, margin: 0, lineHeight: 1.2,
-        }}>
-          {title}
-        </p>
-        <p style={{ fontSize: 11.5, fontWeight: 600, color: C.inkSoft, margin: '3px 0 0' }}>
-          {sub}
-        </p>
-      </div>
-      {badge && (
-        <span style={{
-          background: badgeBg || C.primaryLt,
-          color: badgeColor || C.primary,
-          borderRadius: 9, padding: '4px 10px',
-          fontSize: 11, fontWeight: 800, flexShrink: 0,
         }}>
           {badge}
         </span>
