@@ -44,6 +44,23 @@ export function setReminderHour(hour) {
   localStorage.setItem(REMINDER_HOUR_KEY, String(hour))
 }
 
+// O contrato de ofensiva acontece uma vez na vida da criança.
+const STREAK_CONTRACT_KEY = 'zapfy_streak_contract'
+
+export function hasStreakContract() {
+  try {
+    return !!localStorage.getItem(STREAK_CONTRACT_KEY)
+  } catch {
+    return true // sem storage, não arrisca repetir a tela toda lição
+  }
+}
+
+export function markStreakContract() {
+  try {
+    localStorage.setItem(STREAK_CONTRACT_KEY, '1')
+  } catch { /* ignore */ }
+}
+
 export function getStreakGoal() {
   const raw = parseInt(localStorage.getItem(STREAK_GOAL_KEY) || '', 10)
   return STREAK_GOALS.some(g => g.days === raw) ? raw : null

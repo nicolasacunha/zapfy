@@ -19,9 +19,13 @@ import {
 // fechar a primeira sequência, e vê o card exato que vai receber antes de
 // decidir — o botão promete o benefício, não a permissão.
 
-export default function ReminderPrimingScreen({ onNav }) {
+export default function ReminderPrimingScreen({ onNav, after }) {
   const { state } = useZapfy()
   const [busy, setBusy] = useState(false)
+
+  // Retoma o caminho que o fim da lição seguiria — missão real, criação da
+  // empresa ou a trilha. Estas duas telas se intercalam nele, não o substituem.
+  const goOn = () => onNav(after?.screen || 'pathway', after?.ctx)
 
   const companyName = state.company?.name
   const hour = getReminderHour()
@@ -37,7 +41,7 @@ export default function ReminderPrimingScreen({ onNav }) {
         practicedToday: true,
       })
     }
-    onNav('pathway')
+    goOn()
   }
 
   return (
@@ -97,7 +101,7 @@ export default function ReminderPrimingScreen({ onNav }) {
           Pode me lembrar
         </Btn>
         <button
-          onClick={() => onNav('pathway')}
+          onClick={goOn}
           className="h-11 text-sm font-bold cursor-pointer select-none"
           style={{ color: C.inkSoft }}
         >

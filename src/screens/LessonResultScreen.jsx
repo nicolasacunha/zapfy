@@ -11,6 +11,7 @@ import TreasureChest, { pickChestReward } from '../components/TreasureChest'
 import { isLastUnitOfModule } from '../data/modules'
 import { PAYWALL_ENABLED } from '../lib/flags'
 import { rewardForLesson, levelFromXp } from '../lib/economy'
+import { hasStreakContract, markStreakContract } from '../lib/notifications'
 
 // ── CountUp: rola um número do zero até `target` ─────────────
 function CountUp({ target, duration = 900, prefix = '', suffix = '', className = '', style = {} }) {
@@ -69,15 +70,24 @@ export default function LessonResultScreen({ onNav, unitId, perfect }) {
     if (unitId) dispatch({ type: 'COMPLETE_UNIT', unitId, perfect })
 
     const lastMod = isLastUnitOfModule(unitId)
+    let next = { screen: 'pathway' }
     if (lastMod?.mission) {
-      if (lastMod.mission.type === 'canvas') {
-        onNav('companyCreation')
-      } else {
-        onNav('mission', { moduleId: lastMod.id })
-      }
-    } else {
-      onNav('pathway')
+      next = lastMod.mission.type === 'canvas'
+        ? { screen: 'companyCreation' }
+        : { screen: 'mission', ctx: { moduleId: lastMod.id } }
     }
+
+    // Contrato de ofensiva, colado no fim da lição: a sequência acabou de subir
+    // e é aqui que ela significa alguma coisa. As duas telas se intercalam no
+    // caminho e depois devolvem a criança ao destino original — a missão real e
+    // a criação da empresa continuam acontecendo, só um passo depois.
+    if (!hasStreakContract()) {
+      markStreakContract()
+      onNav('streakStart', { after: next })
+      return
+    }
+
+    onNav(next.screen, next.ctx)
   }
 
   const handleShare = async () => {

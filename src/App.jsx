@@ -56,9 +56,6 @@ const NO_TAB = new Set([
   'streakStart', 'reminderPriming',
 ])
 
-// Marca que o contrato de ofensiva já foi apresentado — ele acontece uma vez só.
-const STREAK_CONTRACT_KEY = 'zapfy_streak_contract'
-
 function LoadingScreen() {
   return (
     <div className="min-h-screen flex items-center justify-center"
@@ -101,6 +98,10 @@ function ZapfyApp() {
   const [authCtx,      setAuthCtx]      = useState({})
   const [levelUpValue,    setLevelUpValue]    = useState(null)
   const [streakMilestone, setStreakMilestone] = useState(null)
+  // Destino que o fim da lição levaria se o contrato de ofensiva não tivesse
+  // entrado no caminho — retomado depois do priming, para que missão real e
+  // criação de empresa não sejam engolidas pelas duas telas.
+  const [afterContract, setAfterContract] = useState(null)
   const [dailyBonus,      setDailyBonus]      = useState(null)
   const screenWrapperRef = useRef(null)
   const firstRender = useRef(true)
@@ -148,6 +149,7 @@ function ZapfyApp() {
       setMissionModuleId(ctx.moduleId)
       setVideoCtx(v => ({ ...v, ...ctx }))
     }
+    if (ctx?.after !== undefined) setAfterContract(ctx.after)
 
     trackScreen(s)
 
@@ -187,20 +189,6 @@ function ZapfyApp() {
     }
   }, [state.pendingStreakMilestone])
 
-  // Contrato de ofensiva: uma vez na vida, quando a primeira sequência nasce.
-  //
-  // Espera a criança POUSAR na trilha em vez de interceptar o fim da lição —
-  // assim não atropela a missão real nem a criação da empresa, que já disputam
-  // esse mesmo momento. Só entra quando a tela está estável.
-  useEffect(() => {
-    if (state.isLoading || !state.authUser || screen !== 'pathway') return
-    if (state.streak < 1) return
-    try {
-      if (localStorage.getItem(STREAK_CONTRACT_KEY)) return
-      localStorage.setItem(STREAK_CONTRACT_KEY, '1')
-    } catch { return }
-    setScreen('streakStart')
-  }, [state.isLoading, state.authUser, state.streak, screen])
 
   // Daily login bonus — só depois do perfil do filho existir E o onboarding ter terminado
   useEffect(() => {
@@ -312,7 +300,7 @@ function ZapfyApp() {
         {screen === 'missions'           && <DailyMissionsScreen    onNav={onNav} />}
         {screen === 'achievements'       && <AchievementsScreen     onNav={onNav} />}
         {screen === 'streakStart'        && <StreakStartScreen      onNav={onNav} />}
-        {screen === 'reminderPriming'    && <ReminderPrimingScreen  onNav={onNav} />}
+        {screen === 'reminderPriming'    && <ReminderPrimingScreen  onNav={onNav} after={afterContract} />}
         {screen === 'streakMilestone'    && <StreakMilestoneScreen  onNav={onNav} streak={streakMilestone || 7} />}
         {screen === 'paywall'            && <PaywallScreen          onNav={onNav} />}
         {screen === 'moduleVideo' && (
