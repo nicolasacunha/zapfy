@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Flame, Star, Check, Trophy, ArrowLeft } from 'lucide-react'
+import { Flame, Star, Check, Trophy, ArrowLeft, LogOut } from 'lucide-react'
 import { C } from '../tokens'
 import { useZapfy } from '../context/ZapfyContext'
 import Zappy from '../components/Zappy'
@@ -8,11 +8,28 @@ import { getLast7Days, getWeekTotal } from '../lib/screenTime'
 import { exportPilotData, pilotSummary } from '../lib/pilotMetrics'
 import { PAYWALL_ENABLED } from '../lib/flags'
 import { skillsFromProgress } from '../lib/domain'
+import { signOut } from '../lib/auth'
 
 export default function ParentDashboardScreen({ onNav }) {
   const { state } = useZapfy()
-  const [notif,   setNotif]   = useState(true)
-  const [offline, setOffline] = useState(true)
+  const [notif,     setNotif]     = useState(true)
+  const [offline,   setOffline]   = useState(true)
+  const [confirming, setConfirming] = useState(false)
+  const [loggingOut, setLoggingOut] = useState(false)
+  const [logoutErr,  setLogoutErr]  = useState('')
+
+  const handleSignOut = async () => {
+    setLoggingOut(true)
+    setLogoutErr('')
+    try {
+      await signOut()
+      // onAuthStateChange (ZapfyContext) reseta o estado e o App volta pra tela de entrada
+    } catch {
+      setLogoutErr('Não deu pra sair agora. Verifique sua internet e tente de novo.')
+      setLoggingOut(false)
+      setConfirming(false)
+    }
+  }
 
   const last7    = getLast7Days()
   const weekMins = getWeekTotal()
@@ -191,6 +208,48 @@ export default function ParentDashboardScreen({ onNav }) {
             </div>
           )
         })()}
+
+        {/* Conta */}
+        <div className="rounded-3xl border p-4" style={{ background: C.card, borderColor: C.border }}>
+          <p className="font-extrabold mb-3" style={{ color: C.ink }}>Conta</p>
+          {!confirming ? (
+            <button
+              onClick={() => setConfirming(true)}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-extrabold text-sm"
+              style={{ background: C.bg, color: '#DC2626' }}
+            >
+              <LogOut size={16} strokeWidth={2.5} />
+              Sair da conta
+            </button>
+          ) : (
+            <div className="flex flex-col gap-2">
+              <p className="text-xs font-semibold text-center" style={{ color: C.inkSoft }}>
+                Tem certeza que quer sair? Você vai precisar entrar de novo com seu e-mail e senha.
+              </p>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setConfirming(false)}
+                  disabled={loggingOut}
+                  className="flex-1 py-3 rounded-2xl font-extrabold text-sm"
+                  style={{ background: C.bg, color: C.ink }}
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={handleSignOut}
+                  disabled={loggingOut}
+                  className="flex-1 py-3 rounded-2xl font-extrabold text-sm text-white"
+                  style={{ background: '#DC2626', opacity: loggingOut ? 0.7 : 1 }}
+                >
+                  {loggingOut ? 'Saindo…' : 'Confirmar saída'}
+                </button>
+              </div>
+            </div>
+          )}
+          {logoutErr && (
+            <p className="text-xs font-semibold text-center mt-2" style={{ color: '#DC2626' }}>{logoutErr}</p>
+          )}
+        </div>
       </div>
 
       {PAYWALL_ENABLED && (
