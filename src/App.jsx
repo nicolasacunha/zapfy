@@ -265,7 +265,10 @@ function ZapfyApp() {
     if (state.isLoading) return
 
     if (!state.authUser) {
-      setScreen(s => s && NO_TAB.has(s) && s !== 'pathway' ? s : 'roleSelect')
+      // 'parents'/'parentsLock' exigem sessão de pai autenticado — nunca preservar
+      // essas telas aqui, senão o logout feito de dentro do painel dos pais trava
+      // (a tela nunca troca pra roleSelect e o botão fica "Saindo…" pra sempre).
+      setScreen(s => s && NO_TAB.has(s) && s !== 'pathway' && s !== 'parents' && s !== 'parentsLock' ? s : 'roleSelect')
       return
     }
 
